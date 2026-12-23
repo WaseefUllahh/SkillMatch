@@ -1,0 +1,53 @@
+{
+  "exported_at": "2026-12-18T21:32:10.476985+00:00",
+  "dataset_summary": {
+    "raw_records": 582,
+    "cleaned_records": 582,
+    "jobs_with_extracted_skills": 492,
+    "unique_extracted_skills": 77,
+    "avg_skills_per_job": 4.43
+  },
+  "models": {
+    "knn": {
+      "task": "Similar Job Recommendation & Category Classification",
+      "k": 5,
+      "distance_metric": "euclidean",
+      "accuracy": 0.766,
+      "f1_weighted": 0.7224,
+      "classes_evaluated": [
+        "Software Development",
+        "DevOps and Cloud",
+        "Backend Development",
+        "Artificial Intelligence",
+        "Data Science",
+        "Full Stack Development"
+      ]
+    },
+    "logistic_regression": {
+      "task": "Multi-class Job Category Classification",
+      "accuracy": 0.6489,
+      "precision_weighted": 0.7739,
+      "recall_weighted": 0.6489,
+      "f1_weighted": 0.6761,
+      "classes_evaluated": [
+        "Software Development",
+        "DevOps and Cloud",
+        "Backend Development",
+        "Artificial Intelligence",
+        "Data Science",
+        "Full Stack Development"
+      ]
+    },
+    "linear_regression": {
+      "status": "limited_sample",
+      "valid_salary_records": 63,
+      "train_size": 47,
+      "test_size": 16,
+      "mae": 43110.63,
+      "mse": 3463115953.09,
+      "rmse": 58848.25,
+      "r2": 0.2326,
+      "limitation_note": "Most real job listings omit explicit salary figures; R^2 reflects high variance on a small subset."
+    }
+  }
+}

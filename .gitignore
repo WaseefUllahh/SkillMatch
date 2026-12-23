@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# SQLite database files (generated locally)
+backend/data/*.db
+backend/data/*.sqlite
+backend/data/*.sqlite3
+
+# Node / React
+frontend/node_modules/
+frontend/build/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+npm-debug.log*
+
+# Jupyter & intermediate notebook CSVs
+.ipynb_checkpoints/
+data-science/wrangled_jobs.csv
+data-science/preprocessed_jobs.csv
+data-science/skill_extracted_jobs.csv
+data-science/engineered_features.csv
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

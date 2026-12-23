@@ -1,0 +1,287 @@
+{
+  "exported_at": "2026-12-18T19:05:11.528783+00:00",
+  "dataset_summary": {
+    "total_records": 582,
+    "total_fetched_across_runs": 5183,
+    "duplicates_removed": 1086,
+    "sources": {
+      "arbeitnow": 272,
+      "greenhouse": 137,
+      "ashby": 137,
+      "lever": 32,
+      "remotive": 4
+    },
+    "jobs_with_extracted_skills": 492,
+    "jobs_without_extracted_skills": 90,
+    "dictionary_size": 83,
+    "unique_extracted_skills": 77,
+    "avg_skills_per_job": 4.43
+  },
+  "missing_values": {
+    "location": {
+      "missing_count": 28,
+      "missing_pct": 4.81
+    },
+    "category": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "employment_type": {
+      "missing_count": 240,
+      "missing_pct": 41.24
+    },
+    "experience_level": {
+      "missing_count": 275,
+      "missing_pct": 47.25
+    },
+    "salary_min": {
+      "missing_count": 518,
+      "missing_pct": 89.0
+    },
+    "salary_max": {
+      "missing_count": 518,
+      "missing_pct": 89.0
+    },
+    "published_at": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "feature_engineering": {
+    "binary_skill_dimensions": 77,
+    "metadata_features": [
+      "category_encoded",
+      "is_remote_encoded",
+      "skill_count",
+      "description_length"
+    ],
+    "total_engineered_features": 81
+  },
+  "statistics": {
+    "skill_count": {
+      "mean": 4.43,
+      "median": 4.0,
+      "mode": 0,
+      "variance": 14.09,
+      "std_dev": 3.75,
+      "min": 0,
+      "max": 18,
+      "range": 18,
+      "p25": 1.0,
+      "p75": 6.0,
+      "p90": 10.0
+    },
+    "empirical_probabilities": {
+      "p_remote": 0.2852,
+      "p_has_skills": 0.8454,
+      "p_has_salary": 0.11
+    }
+  },
+  "models": {
+    "knn": {
+      "status": "valid",
+      "task": "Similar Job Recommendation (Unsupervised) & Category Classification (Supervised)",
+      "best_config": {
+        "metric": "minkowski (p=3)",
+        "k": 3,
+        "accuracy": 0.7766,
+        "f1_weighted": 0.7627
+      },
+      "experiments": [
+        {
+          "metric": "euclidean",
+          "k": 3,
+          "accuracy": 0.7447,
+          "f1_weighted": 0.7377
+        },
+        {
+          "metric": "euclidean",
+          "k": 5,
+          "accuracy": 0.766,
+          "f1_weighted": 0.7224
+        },
+        {
+          "metric": "euclidean",
+          "k": 7,
+          "accuracy": 0.7447,
+          "f1_weighted": 0.6945
+        },
+        {
+          "metric": "euclidean",
+          "k": 9,
+          "accuracy": 0.7128,
+          "f1_weighted": 0.6657
+        },
+        {
+          "metric": "manhattan",
+          "k": 3,
+          "accuracy": 0.7447,
+          "f1_weighted": 0.7338
+        },
+        {
+          "metric": "manhattan",
+          "k": 5,
+          "accuracy": 0.7872,
+          "f1_weighted": 0.7409
+        },
+        {
+          "metric": "manhattan",
+          "k": 7,
+          "accuracy": 0.7553,
+          "f1_weighted": 0.6993
+        },
+        {
+          "metric": "manhattan",
+          "k": 9,
+          "accuracy": 0.7766,
+          "f1_weighted": 0.7197
+        },
+        {
+          "metric": "minkowski (p=3)",
+          "k": 3,
+          "accuracy": 0.7766,
+          "f1_weighted": 0.7627
+        },
+        {
+          "metric": "minkowski (p=3)",
+          "k": 5,
+          "accuracy": 0.7447,
+          "f1_weighted": 0.7092
+        },
+        {
+          "metric": "minkowski (p=3)",
+          "k": 7,
+          "accuracy": 0.7447,
+          "f1_weighted": 0.6912
+        },
+        {
+          "metric": "minkowski (p=3)",
+          "k": 9,
+          "accuracy": 0.7447,
+          "f1_weighted": 0.6937
+        }
+      ],
+      "classes_evaluated": [
+        "Artificial Intelligence",
+        "Backend Development",
+        "Data Science",
+        "DevOps and Cloud",
+        "Full Stack Development",
+        "Software Development"
+      ],
+      "notes": "Evaluated across Euclidean (L2), Manhattan (L1), and Minkowski (p=3) distance metrics."
+    },
+    "logistic_regression": {
+      "status": "valid",
+      "task": "Multi-class Job Category Classification",
+      "train_size": 374,
+      "test_size": 94,
+      "classes_evaluated": [
+        "Artificial Intelligence",
+        "Backend Development",
+        "Data Science",
+        "DevOps and Cloud",
+        "Full Stack Development",
+        "Software Development"
+      ],
+      "accuracy": 0.6489,
+      "precision_weighted": 0.7739,
+      "recall_weighted": 0.6489,
+      "f1_weighted": 0.6761,
+      "confusion_matrix": {
+        "labels": [
+          "Artificial Intelligence",
+          "Backend Development",
+          "Data Science",
+          "DevOps and Cloud",
+          "Full Stack Development",
+          "Software Development"
+        ],
+        "matrix": [
+          [
+            3,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            6,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            6,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            2,
+            4,
+            5,
+            9,
+            6,
+            41
+          ]
+        ]
+      },
+      "notes": "Evaluated on categories with >= 15 real listings using class_weight='balanced' to mitigate class imbalance."
+    },
+    "linear_regression": {
+      "status": "limited_sample",
+      "task": "Annual Midpoint Salary Regression (Feasibility Study)",
+      "valid_salary_records": 63,
+      "total_jobs_in_dataset": 582,
+      "salary_coverage_pct": 10.82,
+      "train_size": 47,
+      "test_size": 16,
+      "mae": 43110.63,
+      "mse": 3463115953.09,
+      "rmse": 58848.25,
+      "r2": 0.2326,
+      "features_used": [
+        "skill_count",
+        "is_remote_encoded",
+        "description_length",
+        "skill_Python",
+        "skill_Kubernetes",
+        "skill_Terraform",
+        "skill_React",
+        "skill_SQL",
+        "skill_JavaScript",
+        "skill_Machine Learning",
+        "skill_PostgreSQL",
+        "skill_TypeScript",
+        "skill_Rust"
+      ],
+      "limitation_note": "Only 63 of 582 real job postings (10.8%) report explicit salary ranges. High variance across companies and locations limits predictive R^2; documented honestly rather than fabricating salaries."
+    }
+  },
+  "matching_vs_ml_distinction": {
+    "deterministic_matching": "Production job match percentage uses an exact transparent formula: (Matched Required Skills / Total Required Skills) * 100. It does NOT predict hiring probability.",
+    "experimental_ml": "KNN, Logistic Regression, and Linear Regression are academic experiments trained on real collected data to demonstrate BSCS Data Science concepts."
+  }
+}
